@@ -1,0 +1,125 @@
+{
+  "materials": [
+    {
+      "color": [
+        0.17,
+        0.2,
+        0.24
+      ],
+      "metal": 0.05,
+      "rough": 0.7
+    },
+    {
+      "color": [
+        0.08,
+        0.48,
+        0.55
+      ],
+      "metal": 0.82,
+      "rough": 0.18,
+      "neural": 1
+    },
+    {
+      "color": [
+        0.85,
+        0.32,
+        0.1
+      ],
+      "metal": 0.5,
+      "rough": 0.33
+    },
+    {
+      "color": [
+        0.68,
+        0.74,
+        0.79
+      ],
+      "metal": 0.18,
+      "rough": 0.17
+    }
+  ],
+  "objects": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        -0.2,
+        0
+      ],
+      "extent": [
+        3.8,
+        0.2,
+        2.4
+      ],
+      "material": 0
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -0.25,
+        1.04,
+        0
+      ],
+      "radius": 1.04,
+      "material": 1
+    },
+    {
+      "type": "sphere",
+      "center": [
+        1.5,
+        0.71,
+        0.3
+      ],
+      "radius": 0.71,
+      "material": 2
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -1.91,
+        0.55,
+        0.2
+      ],
+      "radius": 0.55,
+      "material": 3
+    }
+  ],
+  "lights": [
+    {
+      "position": [
+        -2,
+        5,
+        3
+      ],
+      "power": [
+        115,
+        108,
+        95
+      ]
+    },
+    {
+      "position": [
+        3,
+        3,
+        -2
+      ],
+      "power": [
+        68,
+        82,
+        130
+      ]
+    },
+    {
+      "position": [
+        -4,
+        1,
+        -1
+      ],
+      "power": [
+        19,
+        32,
+        38
+      ]
+    }
+  ]
+}

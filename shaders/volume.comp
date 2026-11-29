@@ -1,0 +1,37 @@
+#version 460
+#include "frame.glsl"
+#include "neural.glsl"
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, set = 2, binding = 1) uniform readonly image2D source;
+layout(rgba16f, set = 2, binding = 2) uniform writeonly image2D target;
+
+// 沿相机视线在介质内部采样密度和颜色，按照透射率与背景合成
+void main()
+{
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, ivec2(uvec2(frame.width, frame.height)))))
+		return;
+	vec4 background = imageLoad(source, pixel);
+	vec3 direction = viewRay(vec2(pixel) + .5);
+	float radius = frame.sceneRadius * .65;
+	vec3 offsetFromCenter = frame.eye.xyz - frame.target.xyz;
+	float projection = dot(offsetFromCenter, direction), discriminant = projection * projection - dot(offsetFromCenter, offsetFromCenter) + radius * radius;
+	if (discriminant <= 0. || frame.volumeDensity <= 0.) {
+		imageStore(target, pixel, background);
+		return;
+	}
+	float entryDistance = max(0., -projection - sqrt(discriminant)), exitDistance = -projection + sqrt(discriminant);
+	if (background.a > 0)
+		exitDistance = min(exitDistance, background.a);
+	float stepSize = max(0., (exitDistance - entryDistance) / 16.);
+	float transmittance = 1.;
+	vec3 scatteredLight = vec3(0);
+	for (int stepIndex = 0; stepIndex < 16 && transmittance > .01 && stepSize > 0.; ++stepIndex) {
+		vec3 samplePosition = (offsetFromCenter + direction * (entryDistance + (float(stepIndex) + .5) * stepSize)) / radius;
+		vec4 density = evaluateNetwork(samplePosition * 2., 68);
+		float alpha = 1. - exp(-stepSize / radius * density.a * (1. - smoothstep(.4, 1., length(samplePosition))) * frame.volumeDensity);
+		scatteredLight += transmittance * alpha * density.rgb;
+		transmittance *= 1. - alpha;
+	}
+	imageStore(target, pixel, vec4(scatteredLight + transmittance * background.rgb, background.a));
+}

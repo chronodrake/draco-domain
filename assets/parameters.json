@@ -1,0 +1,26 @@
+[
+  {
+    "name": "exposure",
+    "option": "exposure",
+    "label": "Exposure",
+    "default": 1,
+    "min": 0.001,
+    "max": 32
+  },
+  {
+    "name": "materialBlend",
+    "option": "material",
+    "label": "Neural material",
+    "default": 1,
+    "min": 0,
+    "max": 1
+  },
+  {
+    "name": "volumeDensity",
+    "option": "density",
+    "label": "Volume density",
+    "default": 0,
+    "min": 0,
+    "max": 16
+  }
+]

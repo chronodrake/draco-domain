@@ -1,0 +1,4 @@
+#version 460
+#extension GL_EXT_ray_query : require
+#define HYBRID
+#include "resolve.glsl"

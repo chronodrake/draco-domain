@@ -1,0 +1,1093 @@
+{
+  "date": "2026-11-29",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "cpu": "AMD Ryzen 9 9950X",
+  "driver": "621.14",
+  "releaseExeSha256": "93e7dcc27ee77299a44112905427161250ae51ed8ee5aea9e9f8fb681939c1c5",
+  "modelSha256": "bdc5e6f3be1ae9a59b5698924a9b5c559b97419d5891c38f8b12e62a2c77a495",
+  "excludedWarmupFrames": 10,
+  "excludedCaptureFrames": 1,
+  "runs": {
+    "baked": {
+      "allocatedBytes": 5978960,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "baked",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/baked.json"
+    },
+    "cuda-staging": {
+      "allocatedBytes": 5978960,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "cuda-staging",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/cuda-staging.json"
+    },
+    "cuda": {
+      "allocatedBytes": 4929840,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "cuda-external",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/cuda.json"
+    },
+    "directml": {
+      "allocatedBytes": 5978960,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "directml",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/directml.json"
+    },
+    "draws-1": {
+      "allocatedBytes": 61270016,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10000,
+      "drawnOpaqueTriangles": 120000,
+      "fullDetail": false,
+      "height": 720,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 10000,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 10000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 120000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1280,
+      "workers": 1,
+      "frames": 80,
+      "pngSha256": "a156611e448a92320471eccc5f9c75696c5c92e3941afce54fd54ea47bbf490f",
+      "rawReport": "build/verification/draws-1.json",
+      "wallMs": {
+        "median": 1.0869,
+        "p95": 1.35398
+      },
+      "workerRecordMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "workerMergeMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.003392,
+        "Frustum culling": 0.001504,
+        "Material and lighting": 0.021248,
+        "Shadow map": 0.288512,
+        "Temporal accumulation": 0.008864,
+        "Tone mapping": 0.008512,
+        "Visibility": 0.29632
+      }
+    },
+    "draws-12": {
+      "allocatedBytes": 61270016,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10000,
+      "drawnOpaqueTriangles": 120000,
+      "fullDetail": false,
+      "height": 720,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 10000,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 10000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 120000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1280,
+      "workers": 12,
+      "frames": 80,
+      "pngSha256": "a156611e448a92320471eccc5f9c75696c5c92e3941afce54fd54ea47bbf490f",
+      "rawReport": "build/verification/draws-12.json",
+      "wallMs": {
+        "median": 0.9709,
+        "p95": 1.10294
+      },
+      "workerRecordMs": {
+        "median": 0.198,
+        "p95": 0.24826
+      },
+      "workerMergeMs": {
+        "median": 0.0034,
+        "p95": 0.00634
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.003616,
+        "Frustum culling": 0.001536,
+        "Material and lighting": 0.02128,
+        "Shadow map": 0.312064,
+        "Temporal accumulation": 0.008864,
+        "Tone mapping": 0.008512,
+        "Visibility": 0.291392
+      }
+    },
+    "draws-2": {
+      "allocatedBytes": 61270016,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10000,
+      "drawnOpaqueTriangles": 120000,
+      "fullDetail": false,
+      "height": 720,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 10000,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 10000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 120000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1280,
+      "workers": 2,
+      "frames": 80,
+      "pngSha256": "a156611e448a92320471eccc5f9c75696c5c92e3941afce54fd54ea47bbf490f",
+      "rawReport": "build/verification/draws-2.json",
+      "wallMs": {
+        "median": 1.0248,
+        "p95": 1.27136
+      },
+      "workerRecordMs": {
+        "median": 0.4297,
+        "p95": 0.53092
+      },
+      "workerMergeMs": {
+        "median": 0.001,
+        "p95": 0.00404
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.003392,
+        "Frustum culling": 0.001504,
+        "Material and lighting": 0.02128,
+        "Shadow map": 0.291424,
+        "Temporal accumulation": 0.008864,
+        "Tone mapping": 0.008544,
+        "Visibility": 0.289824
+      }
+    },
+    "draws-4": {
+      "allocatedBytes": 61270016,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10000,
+      "drawnOpaqueTriangles": 120000,
+      "fullDetail": false,
+      "height": 720,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 10000,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 10000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 120000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1280,
+      "workers": 4,
+      "frames": 80,
+      "pngSha256": "a156611e448a92320471eccc5f9c75696c5c92e3941afce54fd54ea47bbf490f",
+      "rawReport": "build/verification/draws-4.json",
+      "wallMs": {
+        "median": 0.923,
+        "p95": 1.13626
+      },
+      "workerRecordMs": {
+        "median": 0.2444,
+        "p95": 0.33396
+      },
+      "workerMergeMs": {
+        "median": 0.0015,
+        "p95": 0.00446
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.003392,
+        "Frustum culling": 0.001504,
+        "Material and lighting": 0.02128,
+        "Shadow map": 0.298208,
+        "Temporal accumulation": 0.008864,
+        "Tone mapping": 0.008512,
+        "Visibility": 0.288256
+      }
+    },
+    "draws-8": {
+      "allocatedBytes": 61270016,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10000,
+      "drawnOpaqueTriangles": 120000,
+      "fullDetail": false,
+      "height": 720,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 10000,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 10000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 120000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1280,
+      "workers": 8,
+      "frames": 80,
+      "pngSha256": "a156611e448a92320471eccc5f9c75696c5c92e3941afce54fd54ea47bbf490f",
+      "rawReport": "build/verification/draws-8.json",
+      "wallMs": {
+        "median": 0.9482,
+        "p95": 1.20014
+      },
+      "workerRecordMs": {
+        "median": 0.1823,
+        "p95": 0.2364
+      },
+      "workerMergeMs": {
+        "median": 0.0024,
+        "p95": 0.00526
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.003392,
+        "Frustum culling": 0.001504,
+        "Material and lighting": 0.021248,
+        "Shadow map": 0.305024,
+        "Temporal accumulation": 0.008864,
+        "Tone mapping": 0.008512,
+        "Visibility": 0.298432
+      }
+    },
+    "empty": {
+      "allocatedBytes": 2524544,
+      "asyncCompute": true,
+      "fullDetail": false,
+      "height": 180,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1,
+      "meshlets": 0,
+      "mode": "path",
+      "modelVersion": 1,
+      "objects": 0,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "path",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 0,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 320,
+      "workers": 12,
+      "frames": 4,
+      "pngSha256": "b2e81066bdeaecb3611fbc0f2334d785410a405bf52afbd788e11450729c8c27",
+      "rawReport": "build/verification/empty.json"
+    },
+    "fallback": {
+      "allocatedBytes": 5978960,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "baked",
+      "inferenceFallback": "Load model from build\\verification\\missing-onnx.material.onnx failed:Load model build\\verification\\missing-onnx.material.onnx failed. File doesn't exist",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/fallback.json"
+    },
+    "hybrid-1080": {
+      "allocatedBytes": 90895440,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 136,
+      "drawnOpaqueTriangles": 11916,
+      "fullDetail": false,
+      "height": 1080,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "hybrid",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.6000000238418579,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "hybrid",
+      "samples": 2,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1920,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "2f753f7b2ca202738833d27efc0786d7f09caf8c9fbb832647075644222accc1",
+      "rawReport": "build/verification/hybrid-1080.json",
+      "wallMs": {
+        "median": 0.6782,
+        "p95": 0.75006
+      },
+      "workerRecordMs": {
+        "median": 0.0457,
+        "p95": 0.0623
+      },
+      "workerMergeMs": {
+        "median": 0.0021,
+        "p95": 0.00396
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.005504,
+        "Frustum culling": 0.001472,
+        "Material and lighting": 0.113056,
+        "Neural volume": 0.208288,
+        "Temporal accumulation": 0.017344,
+        "Tone mapping": 0.017344,
+        "Visibility": 0.014208
+      }
+    },
+    "large": {
+      "allocatedBytes": 1928053936,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 48838,
+      "drawnOpaqueTriangles": 2689982,
+      "fullDetail": false,
+      "height": 1080,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 1024,
+      "meshlets": 161338,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 20000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 10130000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1920,
+      "workers": 12,
+      "frames": 40,
+      "pngSha256": "f79ab6ce425796baab5d279da8bca716106751709f8b4aa9f0b8b8506c52d352",
+      "rawReport": "build/verification/large.json",
+      "wallMs": {
+        "median": 2.1139,
+        "p95": 2.40258
+      },
+      "workerRecordMs": {
+        "median": 0.1808,
+        "p95": 0.23408
+      },
+      "workerMergeMs": {
+        "median": 0.0059,
+        "p95": 0.01122
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.00592,
+        "Frustum culling": 0.009888,
+        "Light clusters": 0.197856,
+        "Material and lighting": 0.13808,
+        "Shadow map": 1.086624,
+        "Temporal accumulation": 0.017632,
+        "Tone mapping": 0.017408,
+        "Visibility": 0.299424
+      }
+    },
+    "medium-full-1920": {
+      "allocatedBytes": 465018736,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 27000,
+      "drawnOpaqueTriangles": 2038000,
+      "fullDetail": true,
+      "height": 1080,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 256,
+      "meshlets": 33364,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 5000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 2038000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1920,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "a02972b4ccd800cfaba78d5dae1978abaa90c2a15e6958e4a155c10120b25138",
+      "rawReport": "build/verification/medium-full-1920.json",
+      "wallMs": {
+        "median": 0.9371,
+        "p95": 1.03014
+      },
+      "workerRecordMs": {
+        "median": 0.0864,
+        "p95": 0.12692
+      },
+      "workerMergeMs": {
+        "median": 0.0029,
+        "p95": 0.00556
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.005952,
+        "Frustum culling": 0.001696,
+        "Light clusters": 0.062848,
+        "Material and lighting": 0.09392,
+        "Shadow map": 0.24336,
+        "Temporal accumulation": 0.017664,
+        "Tone mapping": 0.017472,
+        "Visibility": 0.231104
+      }
+    },
+    "medium-full-2560": {
+      "allocatedBytes": 540698480,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 27000,
+      "drawnOpaqueTriangles": 2038000,
+      "fullDetail": true,
+      "height": 1440,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 256,
+      "meshlets": 33364,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 5000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 2038000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 2560,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "6c88128ce066c6d9977ad77741186dd23be2f5093addbd862a43c55763111800",
+      "rawReport": "build/verification/medium-full-2560.json",
+      "wallMs": {
+        "median": 1.0893,
+        "p95": 1.19276
+      },
+      "workerRecordMs": {
+        "median": 0.0886,
+        "p95": 0.1285
+      },
+      "workerMergeMs": {
+        "median": 0.0035,
+        "p95": 0.00606
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.008896,
+        "Frustum culling": 0.001696,
+        "Light clusters": 0.10368,
+        "Material and lighting": 0.156768,
+        "Shadow map": 0.248992,
+        "Temporal accumulation": 0.029536,
+        "Tone mapping": 0.029376,
+        "Visibility": 0.23856
+      }
+    },
+    "medium-lod-1920": {
+      "allocatedBytes": 465018736,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10864,
+      "drawnOpaqueTriangles": 550000,
+      "fullDetail": false,
+      "height": 1080,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 256,
+      "meshlets": 33364,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 5000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 2038000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1920,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "b70429b746ffd9941be5cccd1b17a86505b7eea84043b85e0ba137f01feb1eb3",
+      "rawReport": "build/verification/medium-lod-1920.json",
+      "wallMs": {
+        "median": 0.7929,
+        "p95": 0.89584
+      },
+      "workerRecordMs": {
+        "median": 0.0945,
+        "p95": 0.14248
+      },
+      "workerMergeMs": {
+        "median": 0.0031,
+        "p95": 0.0066
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.005952,
+        "Frustum culling": 0.001696,
+        "Light clusters": 0.06288,
+        "Material and lighting": 0.093152,
+        "Shadow map": 0.243616,
+        "Temporal accumulation": 0.017664,
+        "Tone mapping": 0.01744,
+        "Visibility": 0.081248
+      }
+    },
+    "medium-lod-2560": {
+      "allocatedBytes": 540698480,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 10864,
+      "drawnOpaqueTriangles": 550000,
+      "fullDetail": false,
+      "height": 1440,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 256,
+      "meshlets": 33364,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 5000,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 2038000,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 2560,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "72720c7191325092e6cbe685799b4dd69d17e3ffe07e91d73dafcf2b358384f3",
+      "rawReport": "build/verification/medium-lod-2560.json",
+      "wallMs": {
+        "median": 1.0243,
+        "p95": 1.19962
+      },
+      "workerRecordMs": {
+        "median": 0.1497,
+        "p95": 0.29446
+      },
+      "workerMergeMs": {
+        "median": 0.007,
+        "p95": 0.0111
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.008928,
+        "Frustum culling": 0.001728,
+        "Light clusters": 0.103968,
+        "Material and lighting": 0.15424,
+        "Shadow map": 0.248864,
+        "Temporal accumulation": 0.029536,
+        "Tone mapping": 0.029376,
+        "Visibility": 0.089664
+      }
+    },
+    "onnx-cpu": {
+      "allocatedBytes": 5978960,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "onnx-cpu",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "40d6c29ca37e8f3913b2df3cc969066055d4cfe2f03c217d6b5bf615852c658d",
+      "rawReport": "build/verification/onnx-cpu.json"
+    },
+    "path-1080": {
+      "allocatedBytes": 73121584,
+      "asyncCompute": true,
+      "fullDetail": false,
+      "height": 1080,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "path",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.6000000238418579,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "path",
+      "samples": 2,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": false,
+      "validationErrors": 0,
+      "width": 1920,
+      "workers": 12,
+      "frames": 180,
+      "pngSha256": "1c9019e8fe2adaeeb422483363cd917fad0224e58b2155ca25d734541b04a352",
+      "rawReport": "build/verification/path-1080.json",
+      "wallMs": {
+        "median": 0.8836,
+        "p95": 0.96838
+      },
+      "workerRecordMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "workerMergeMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "medianPassMs": {
+        "Neural volume": 0.20816,
+        "Path tracing": 0.506784,
+        "Temporal accumulation": 0.017376,
+        "Tone mapping": 0.017344
+      }
+    },
+    "shader": {
+      "allocatedBytes": 4930384,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 144,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "raster",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.800000011920929,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 256,
+      "workers": 12,
+      "frames": 8,
+      "pngSha256": "d3c9caf2673c827781f0583cae69756e26efeaa6d9ca8a9fad7b536742898968",
+      "rawReport": "build/verification/shader.json"
+    },
+    "stability": {
+      "allocatedBytes": 6090832,
+      "asyncCompute": true,
+      "drawnOpaqueMeshlets": 104,
+      "drawnOpaqueTriangles": 8940,
+      "fullDetail": false,
+      "height": 180,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "hybrid",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.4000000059604645,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "hybrid",
+      "samples": 1,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 320,
+      "workers": 12,
+      "frames": 3000,
+      "pngSha256": "48131eba15721715497f3ce070f13b0ab79fd6fed218b4a06b8388212ad8c86f",
+      "rawReport": "build/verification/stability.json",
+      "wallMs": {
+        "median": 0.6696,
+        "p95": 0.82456
+      },
+      "workerRecordMs": {
+        "median": 0.1662,
+        "p95": 0.23882
+      },
+      "workerMergeMs": {
+        "median": 0.0297,
+        "p95": 0.0347
+      },
+      "medianPassMs": {
+        "Coarse depth": 0.001344,
+        "Frustum culling": 0.001504,
+        "Material and lighting": 0.002048,
+        "Neural volume": 0.001376,
+        "Temporal accumulation": 0.001088,
+        "Tone mapping": 0.001408,
+        "Visibility": 0.013728
+      },
+      "memorySamples": [
+        {
+          "allocatedBytes": 6090832,
+          "frame": 0
+        },
+        {
+          "allocatedBytes": 6090832,
+          "frame": 600
+        },
+        {
+          "allocatedBytes": 6090832,
+          "frame": 1200
+        },
+        {
+          "allocatedBytes": 6090832,
+          "frame": 1800
+        },
+        {
+          "allocatedBytes": 6090832,
+          "frame": 2400
+        },
+        {
+          "allocatedBytes": 6090832,
+          "frame": 2999
+        }
+      ]
+    },
+    "studio": {
+      "allocatedBytes": 22172464,
+      "asyncCompute": true,
+      "fullDetail": false,
+      "height": 540,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "path",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.30000001192092896,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "path",
+      "samples": 4,
+      "seed": 41,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 960,
+      "workers": 12,
+      "frames": 64,
+      "pngSha256": "b4ce41b04fc9e35f73d9163ecef5b2b2f82762beea8b70d9d6f975685f52fcf9",
+      "rawReport": "build/verification/studio.json",
+      "wallMs": {
+        "median": 0.5545,
+        "p95": 0.6424
+      },
+      "workerRecordMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "workerMergeMs": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "medianPassMs": {
+        "Neural volume": 0.038688,
+        "Path tracing": 0.294688,
+        "Temporal accumulation": 0.005728,
+        "Tone mapping": 0.005792
+      }
+    },
+    "window": {
+      "allocatedBytes": 78627856,
+      "asyncCompute": true,
+      "fullDetail": false,
+      "height": 1193,
+      "inference": "shader",
+      "inferenceFallback": "",
+      "inferencePrecision": "float32",
+      "lights": 3,
+      "meshlets": 173,
+      "mode": "path",
+      "modelVersion": 1,
+      "objects": 4,
+      "parameters": {
+        "--density": 0.0,
+        "--exposure": 1.0,
+        "--material": 1.0
+      },
+      "requestedMode": "raster",
+      "samples": 1,
+      "seed": 1,
+      "transferQueue": true,
+      "triangles": 11916,
+      "validationEnabled": true,
+      "validationErrors": 0,
+      "width": 1862,
+      "workers": 12,
+      "frames": 360,
+      "rawReport": "build/verification/window.json",
+      "wallMs": {
+        "median": 6.2383,
+        "p95": 6.50536
+      },
+      "workerRecordMs": {
+        "median": 0.0,
+        "p95": 0.35996
+      },
+      "workerMergeMs": {
+        "median": 0.0,
+        "p95": 0.04496
+      }
+    }
+  }
+}

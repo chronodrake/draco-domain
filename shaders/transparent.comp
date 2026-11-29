@@ -1,0 +1,18 @@
+#version 460
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, set = 2, binding = 1) uniform readonly image2D background;
+layout(rgba16f, set = 2, binding = 2) uniform readonly image2D layers;
+layout(rgba16f, set = 2, binding = 3) uniform writeonly image2D composite;
+
+// 由累计消光量恢复背景透射率，并将所有透明层的加权颜色写入最终的线性亮度图
+void main()
+{
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(background))))
+		return;
+	vec4 result = imageLoad(background, pixel);
+	vec4 total = imageLoad(layers, pixel);
+	if (total.a > 0)
+		result.rgb = mix(total.rgb / total.a, result.rgb, exp(-total.a));
+	imageStore(composite, pixel, result);
+}

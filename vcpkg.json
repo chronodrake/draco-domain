@@ -1,0 +1,24 @@
+{
+  "name": "dragon-renderer",
+  "version": "0.1.0",
+  "dependencies": [
+    {
+      "name": "sdl3",
+      "features": [
+        "vulkan"
+      ]
+    },
+    "meshoptimizer",
+    "tinygltf",
+    "nlohmann-json",
+    "stb",
+    {
+      "name": "imgui",
+      "features": [
+        "sdl3-binding",
+        "vulkan-binding"
+      ]
+    }
+  ],
+  "builtin-baseline": "8f095fa0342454181dc10f1b9c176c19b356ee67"
+}

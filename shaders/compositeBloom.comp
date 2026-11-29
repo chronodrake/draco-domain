@@ -1,0 +1,26 @@
+#version 460
+#include "frame.glsl"
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, set = 2, binding = 0) uniform readonly image2D source;
+layout(rgba16f, set = 2, binding = 1) uniform readonly image2D glow;
+layout(rgba16f, set = 2, binding = 2) uniform writeonly image2D composite;
+
+// 在相邻四个柔光采样点之间插值并保留原来的表面距离，调试视图直接显示法线或三角形编号
+void main()
+{
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(composite))))
+		return;
+	vec4 color = imageLoad(source, pixel);
+	if (frame.debugView == 0) {
+		vec2 coordinate = (vec2(pixel) + .5) / 8. - .5;
+		ivec2 corner = ivec2(floor(coordinate)), limit = imageSize(glow) - 1;
+		vec2 weight = fract(coordinate);
+		vec3 top = mix(imageLoad(glow, clamp(corner, ivec2(0), limit)).rgb,
+					   imageLoad(glow, clamp(corner + ivec2(1, 0), ivec2(0), limit)).rgb, weight.x);
+		vec3 bottom = mix(imageLoad(glow, clamp(corner + ivec2(0, 1), ivec2(0), limit)).rgb,
+						  imageLoad(glow, clamp(corner + ivec2(1, 1), ivec2(0), limit)).rgb, weight.x);
+		color.rgb += .22 * mix(top, bottom, weight.y);
+	}
+	imageStore(composite, pixel, color);
+}

@@ -1,0 +1,47 @@
+#version 460
+#include "frame.glsl"
+#include "light.glsl"
+#include "lightClusters.glsl"
+
+layout(local_size_x = 32) in;
+layout(set = 2, binding = 6, std430) writeonly buffer TileLights
+{
+	uint lightMasks[];
+};
+
+// 测试一盏有限范围的灯是否能照到当前屏幕小块和深度层，方向光和无限范围的灯始终保留
+bool lightsCluster(Light light, vec4 planes[4], uint slice)
+{
+	float radius = light.rangeAndCone.x;
+	if (light.directionAndType.w == 1. || radius <= 0.)
+		return true;
+	float distance = (frame.viewProjection * light.position).w;
+	if (slice < lightSlice(distance - radius) || slice > lightSlice(distance + radius))
+		return false;
+	for (int plane = 0; plane < 4; ++plane) {
+		if (dot(planes[plane], light.position) < -radius * length(planes[plane].xyz))
+			return false;
+	}
+	return true;
+}
+
+// 每组线程处理一个空间小块，为可能照到该区域的光源设置对应的标记位
+void main()
+{
+	uvec2 tile = gl_WorkGroupID.xy;
+	uint slice = gl_WorkGroupID.z;
+	vec2 minimum = 2. * vec2(tile * lightTileSize) / vec2(frame.width, frame.height) - 1.;
+	vec2 maximum = 2. * vec2((tile + 1) * lightTileSize) / vec2(frame.width, frame.height) - 1.;
+	mat4 rows = transpose(frame.viewProjection);
+	vec4 planes[4] = vec4[](rows[0] - minimum.x * rows[3], maximum.x * rows[3] - rows[0],
+							rows[1] - minimum.y * rows[3], maximum.y * rows[3] - rows[1]);
+	uint start = lightMaskStart(tile, slice);
+	for (uint word = gl_LocalInvocationIndex; word < (frame.lightCount + 31) / 32; word += 32) {
+		uint bits = 0;
+		for (uint index = word * 32; index < min(frame.lightCount, (word + 1) * 32); ++index) {
+			if (lightsCluster(lights[index], planes, slice))
+				bits |= 1u << (index % 32);
+		}
+		lightMasks[start + word] = bits;
+	}
+}

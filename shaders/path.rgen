@@ -1,0 +1,66 @@
+#version 460
+#extension GL_EXT_ray_tracing : require
+#include "frame.glsl"
+#include "surface.glsl"
+layout(set = 1, binding = 4) uniform accelerationStructureEXT world;
+layout(rgba16f, set = 2, binding = 1) uniform writeonly image2D radiance;
+layout(location = 0) rayPayloadEXT vec4 payload;
+uint randomState;
+
+// 推进当前像素的随机数状态，返回采样方向使用的零到一之间的值
+float random()
+{
+	randomState = randomState * 747796405u + 2891336453u;
+	uint mixedBits = ((randomState >> ((randomState >> 28u) + 4u)) ^ randomState) * 277803737u;
+	return float((mixedBits >> 22u) ^ mixedBits) * 2.3283064e-10;
+}
+
+// 向场景发射一条给定长度的射线，结果从命中或未命中着色器写回 payload
+void traceScene(vec3 origin, vec3 direction, float maxDistance)
+{
+	traceRayEXT(world, gl_RayFlagsNoneEXT, 255, 0, 0, 0, origin, frame.sceneRadius * .00005, direction, maxDistance, 0);
+}
+
+// 从像素内采样相机射线，累加沿途表面的直接光照以及射线离开场景时的天空光
+void main()
+{
+	ivec2 pixel = ivec2(gl_LaunchIDEXT.xy);
+	randomState = uint(pixel.x) + frame.width * uint(pixel.y) + frame.frameIndex * 1973u + frame.seed * 7919u;
+	vec3 color = vec3(0);
+	float depth = 0.;
+	for (uint sampleId = 0; sampleId < frame.sampleCount; ++sampleId) {
+		vec3 direction = viewRay(vec2(pixel) + vec2(random(), random())), origin = frame.eye.xyz, weight = vec3(1);
+		for (int bounce = 0; bounce < 3; ++bounce) {
+			traceScene(origin, direction, frame.sceneRadius * 20.);
+			if (payload.w < 0.) {
+				color += weight * sky(direction);
+				break;
+			}
+			Hit hit = surface(floatBitsToUint(payload.z), vec3(1. - payload.x - payload.y, payload.xy), direction);
+			color += weight * hit.emission;
+			if (bounce == 0)
+				depth += payload.w;
+			origin = hit.position + hit.normal * frame.sceneRadius * .00025;
+			for (uint lightIndex = 0; lightIndex < frame.lightCount; ++lightIndex) {
+				LightSample light = sampleLight(lights[lightIndex], origin);
+				if (dot(hit.normal, light.direction) <= 0 || !any(greaterThan(light.irradiance, vec3(0))))
+					continue;
+				traceScene(origin, light.direction, light.distance);
+				if (payload.w < 0.)
+					color += weight * reflectedLight(hit, -direction, light.direction) * light.irradiance;
+			}
+			float azimuth = 6.283185 * random(), diskRadius = sqrt(random());
+			vec3 tangent = normalize(cross(hit.normal, abs(hit.normal.y) < .9 ? vec3(0, 1, 0) : vec3(1, 0, 0)));
+			vec3 diffuse = tangent * (diskRadius * cos(azimuth)) + cross(hit.normal, tangent) * (diskRadius * sin(azimuth)) + hit.normal * sqrt(1. - diskRadius * diskRadius);
+			if (random() < hit.metalness) {
+				direction = normalize(mix(reflect(direction, hit.normal), diffuse, hit.roughness * hit.roughness));
+				weight *= hit.baseColor;
+			}
+			else {
+				direction = diffuse;
+				weight *= hit.baseColor;
+			}
+		}
+	}
+	imageStore(radiance, pixel, vec4(color, depth) / float(frame.sampleCount));
+}

@@ -1,0 +1,23 @@
+{
+  "scene": "../assets/scenes/studio.json",
+  "model": "../assets/models/demo.json",
+  "parameters": {
+    "width": 640,
+    "height": 360,
+    "frames": 8,
+    "seed": 41,
+    "samples": 2,
+    "workers": 12
+  },
+  "scan": {
+    "mode": [
+      "raster",
+      "hybrid",
+      "path"
+    ],
+    "density": [
+      0,
+      0.8
+    ]
+  }
+}

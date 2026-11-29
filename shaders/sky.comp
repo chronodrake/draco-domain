@@ -1,0 +1,15 @@
+#version 460
+#include "frame.glsl"
+#include "texture.glsl"
+#include "environment.glsl"
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, set = 2, binding = 1) uniform writeonly image2D radiance;
+
+// 空场景中每条视线都通向天空，距离零表示前方没有需要遮挡体积或透明物体的表面
+void main()
+{
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(radiance))))
+		return;
+	imageStore(radiance, pixel, vec4(sky(viewRay(vec2(pixel) + .5)), 0));
+}

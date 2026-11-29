@@ -1,0 +1,27 @@
+#version 460
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f, set = 2, binding = 0) uniform readonly image2D source;
+layout(rgba16f, set = 2, binding = 1) uniform writeonly image2D glow;
+
+// 仅收集超过亮度阈值的光能，按到当前采样中心的距离加权，使高光向周围逐渐消散
+void main()
+{
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(glow))))
+		return;
+	ivec2 limit = imageSize(source) - 1;
+	vec3 energy = vec3(0);
+	float totalWeight = 0.;
+	for (int row = -5; row <= 5; ++row) {
+		for (int column = -5; column <= 5; ++column) {
+			ivec2 offset = ivec2(column, row);
+			ivec2 point = clamp(pixel * 8 + 4 + offset * 3, ivec2(0), limit);
+			vec3 color = imageLoad(source, point).rgb;
+			float brightest = max(color.r, max(color.g, color.b));
+			float weight = exp(-dot(vec2(offset), vec2(offset)) / 15.);
+			energy += weight * min(color, vec3(8)) * smoothstep(.28, 1.4, brightest);
+			totalWeight += weight;
+		}
+	}
+	imageStore(glow, pixel, vec4(energy / totalWeight, 1));
+}

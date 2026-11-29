@@ -1,0 +1,33 @@
+#version 460
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 2, binding = 3) uniform sampler2D fullDepth;
+layout(r32f, set = 2, binding = 4) uniform writeonly image2D coarseDepth;
+shared float farthestDepth[64];
+
+// 将每个 16 × 16 像素区域的最远深度保留下来，下一帧用它保守判断网格块是否被完全遮挡
+void main()
+{
+	ivec2 firstPixel = ivec2(gl_GlobalInvocationID.xy) * 2;
+	ivec2 lastPixel = textureSize(fullDepth, 0) - 1;
+	float depth = 0;
+	for (int row = 0; row < 2; ++row) {
+		for (int column = 0; column < 2; ++column) {
+			ivec2 pixel = min(firstPixel + ivec2(column, row), lastPixel);
+			depth = max(depth, texelFetch(fullDepth, pixel, 0).r);
+		}
+	}
+
+	uint lane = gl_LocalInvocationIndex;
+	farthestDepth[lane] = depth;
+	barrier();
+	for (uint stride = 32; stride > 0; stride /= 2) {
+		if (lane < stride) {
+			farthestDepth[lane] = max(farthestDepth[lane], farthestDepth[lane + stride]);
+		}
+		barrier();
+	}
+	if (lane == 0) {
+		imageStore(coarseDepth, ivec2(gl_WorkGroupID.xy), vec4(farthestDepth[0]));
+	}
+}
